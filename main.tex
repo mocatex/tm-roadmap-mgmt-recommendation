@@ -1,0 +1,43 @@
+% !TEX program = lualatex
+% ---------------------------------------------------------------------------
+%  Technology Management HS26 · Group 11 · Carbon Robotics
+%  Management recommendation: technology roadmap 2026-2036
+%
+%  Build:  latexmk            (uses .latexmkrc: LuaLaTeX + BibTeX, output in build/)
+%  Limits: 6 pages incl. figures and sources, A4, >= 11 pt, margins >= 2 cm,
+%          no title page, no appendix, header line on page 1.
+% ---------------------------------------------------------------------------
+\documentclass[a4paper, fontsize=11.05pt, parskip=false]{scrartcl}
+\usepackage{style/g11report}
+\addbibresource{references.bib}
+\input{assumptions}   % business-case inputs; derived figures recalculate on build
+
+% header line (required on page 1, printed on every page)
+\reportgroup{Group 11}
+\reportcompany{Carbon Robotics}
+\reportfield{Edge AI \& Embedded Intelligence}
+\reportdate{5 December 2026}
+
+% title block
+\reportkicker{Management recommendation on the technology roadmap 2026--2036}
+\reporttitle{From a fixed laser dose to a dose for every weed}
+\reportto{CEO and executive team, Carbon Robotics}
+\reportfrom{VP R\&D (Group 11: T.~Bürgi, M.~Feuchter, N.~Frei, A.~Iannella)}
+
+\hypersetup{pdftitle={Technology roadmap 2026-2036: dose-adaptive LaserWeeder},
+            pdfauthor={Group 11 (TM HS26)}}
+
+\begin{document}
+\makereporttitle
+
+\input{chapters/00-summary}
+\input{chapters/01-introduction}
+\input{chapters/02-starting-position}
+\input{chapters/03-why-what-how}
+\input{chapters/04-roadmap}
+\input{chapters/05-goals}
+\input{chapters/06-risks}
+\input{chapters/07-recommendation}
+
+\printbibliography[heading=grbib, prenote=grbibnote]
+\end{document}

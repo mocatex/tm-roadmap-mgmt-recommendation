@@ -1,0 +1,373 @@
+%% ==========================================================================
+%%  Strategic roadmap 2026-2036 (G11): TikZ rebuild of assets/roadmap.pdf,
+%%  sized for one A4 landscape page (25.7 x 17 cm text area).
+%%  Content = the team's graphic, revised after DC's formative feedback:
+%%    * strong colour only for milestones, decisions, the critical path,
+%%      the gate criteria and the new product on the market
+%%    * every open question (?) and assumption (A:) says in grey when and how
+%%      it is resolved
+%%    * critical path 1 -> NPD, 2 -> 3 -> 4 -> 5 with go-if criteria at 4 and 5
+%%    * leasing: pilot 6 (2030) -> roll-out decision 7 (2032)
+%%  Tune the layout with the column (\x..) and row (\h..) macros.
+%% ==========================================================================
+\begingroup%
+\newcommand*{\rmfont}{\sffamily\fontsize{7.4}{8.6}\selectfont}%
+\newcommand*{\rmgoalfont}{\sffamily\fontsize{8}{9.5}\selectfont}%
+\newcommand*{\rmrowfont}{\sffamily\bfseries\fontsize{8.6}{10}\selectfont}%
+\newcommand*{\rmheadfont}{\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont}%
+\newcommand*{\rmsubfont}{\sffamily\fontsize{7.4}{8.6}\selectfont}%
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no hyphenation inside the figure
+\newcommand*{\rmmarkfont}{\sffamily\bfseries\fontsize{7.6}{7.6}\selectfont}%
+\newcommand*{\bul}{\textbullet\enspace}%
+% grey tag after an open question or assumption: when and how it is resolved
+\newcommand*{\res}[1]{{\upshape\color{gr-muted}(#1)}}%
+% small markers for references inside box texts
+\newcommand*{\rmsmall}[2]{\smash{\tikz[baseline=(m.base)]\node[#1, fill=gr-accent,
+            text=white, draw=none, solid, sharp corners, text width={}, align=center,
+            inner sep=0pt, outer sep=0pt, font=\sffamily\bfseries\fontsize{5.6}{5.6}\selectfont]
+        (m) {#2};}}%
+\newcommand*{\msS}[1]{\rmsmall{circle, minimum size=0.3cm}{#1}}%
+\newcommand*{\kdS}[1]{\rmsmall{diamond, minimum size=0.38cm}{#1}}%
+% ---- columns (x, cm): label | past | short | mid | long | goals ------------
+\def\xA{0}\def\xP{1.75}\def\xS{4.7}\def\xM{10.65}\def\xL{16.6}\def\xG{22.05}\def\xE{25.6}%
+% ---- text widths (node width = text width + 0.21 cm) -----------------------
+\def\twP{2.44cm}\def\twS{5.25cm}\def\twL{4.84cm}\def\twG{2.84cm}%
+% ---- critical-path spine: milestones 2, 3 and decision 4 sit on this x ----
+\def\xC{10.0}% = \xS + 5.3
+% ---- row heights (cm) ------------------------------------------------------
+\def\hH{0.82}\def\hMa{1.75}\def\hBu{2.10}\def\hPr{2.50}\def\hSe{1.25}%
+\def\hPc{1.55}\def\hTe{1.80}\def\hSc{1.55}\def\hRe{1.75}%
+\pgfmathsetmacro\yMa{-\hH}%
+\pgfmathsetmacro\yBu{\yMa-\hMa}%
+\pgfmathsetmacro\yPr{\yBu-\hBu}%
+\pgfmathsetmacro\ySe{\yPr-\hPr}%
+\pgfmathsetmacro\yPc{\ySe-\hSe}%
+\pgfmathsetmacro\yTe{\yPc-\hPc}%
+\pgfmathsetmacro\ySc{\yTe-\hTe}%
+\pgfmathsetmacro\yRe{\ySc-\hSc}%
+\pgfmathsetmacro\yEnd{\yRe-\hRe}%
+\def\pt{0.13}% top padding inside a cell
+\def\pl{0.15}% left padding inside a cell
+\def\g{0.07}%  gap between stacked boxes
+\pgfmathsetmacro\xPc{(\xP+\xS)/2}% centre of the Past column
+%
+\begin{tikzpicture}[x=1cm, y=1cm,
+        every node/.style={inner sep=0pt, outer sep=0pt},
+        item/.style={draw, rounded corners=2.4pt, line width=0.5pt, align=center,
+                inner xsep=3pt, inner ysep=2.3pt, font=\rmfont},
+        biz/.style={item, fill=rm-biz, draw=rm-biz-line},
+        des/.style={item, fill=rm-des, draw=rm-des-line},
+        tec/.style={item, fill=rm-tec, draw=rm-tec-line},
+        mkt/.style={item, fill=rm-mkt, draw=rm-mkt-line, text=white},
+        mktt/.style={item, fill=rm-mkt-tint, draw=rm-mkt-line!45, text=gr-accent},
+        npd/.style={item, fill=white, draw=black, line width=0.7pt},
+        opt/.style={item, fill=white, draw=gr-muted, dash pattern=on 2.4pt off 1.6pt},
+        gate/.style={item, fill=white, draw=gr-accent, line width=0.7pt, align=left,
+                text=gr-accent},
+        past/.style={rounded corners=5pt, inner xsep=3pt, inner ysep=4pt, text width=\twP},
+        goal/.style={draw, line width=0.6pt, rounded corners=7pt, align=center,
+                inner xsep=5pt, inner ysep=5pt, font=\rmgoalfont, text width=\twG},
+        bul/.style={align=left, font=\rmfont, inner xsep=1pt, fill=white},
+        que/.style={align=left, font=\rmfont\itshape, text=rm-open, inner xsep=1pt, fill=white},
+        ms/.style={circle, fill=gr-accent, draw=white, line width=0.8pt, text=white,
+                font=\rmmarkfont, minimum size=0.48cm},
+        kd/.style={diamond, fill=gr-accent, draw=white, line width=0.8pt, text=white,
+                font=\rmmarkfont, minimum size=0.62cm},
+        seq/.style={draw=gr-accent, line width=1.0pt, -{Stealth[length=4.6pt, width=4.6pt]}},
+        dep/.style={draw=gr-muted, line width=0.75pt, dash pattern=on 3pt off 2pt,
+                    -{Stealth[length=4.2pt, width=4.2pt]}},
+        lg/.style={font=\rmfont, inner sep=0pt},
+        lgsw/.style={minimum width=0.5cm, minimum height=0.24cm, inner sep=0pt,
+                rounded corners=2pt},
+    ]
+    % =========================================================================
+    %  Grid
+    % =========================================================================
+    \foreach \xa/\xb/\ttl/\sub in {%
+            \xP/\xS/{Past}/{≤\,2026: today},
+            \xS/\xM/{Short term}/{2027--28: development and pilot},
+            \xM/\xL/{Mid term}/{2029--31: launch},
+            \xL/\xG/{Long term}/{2032--36: scale},
+            \xG/\xE/{Strategic goals}/{2036}}{%
+            \fill[rm-head] (\xa,0) rectangle (\xb,\yMa);
+            \node[align=center] at ({(\xa+\xb)/2}, {(\yMa)/2})
+            {{\rmheadfont\ttl}\\[-0.5pt]{\rmsubfont\color{gr-muted}\sub}};
+        }
+    \foreach \y in {\yBu,\ySe,\yPc,\ySc,\yRe}{
+            \draw[gr-rule, line width=0.5pt, dash pattern=on 2pt off 1.5pt] (\xA,\y) -- (\xG,\y);}
+    \foreach \x in {\xP,\xS,\xM,\xL,\xG}{
+            \draw[gr-ink, line width=0.6pt] (\x,0) -- (\x,\yEnd);}
+    \draw[gr-ink, line width=1.0pt] (\xA,\yMa) -- (\xE,\yMa);
+    \draw[gr-ink, line width=2.2pt] (\xA,\yPr) -- (\xE,\yPr);
+    \draw[gr-ink, line width=2.2pt] (\xA,\yTe) -- (\xE,\yTe);
+    \draw[gr-ink, line width=0.9pt] (\xA,0) rectangle (\xE,\yEnd);
+    \foreach \ya/\yb/\lbl in {%
+            \yMa/\yBu/{Market}, \yBu/\yPr/{Business}, \yPr/\ySe/{Product},
+            \ySe/\yPc/{Services}, \yPc/\yTe/{Process /\\Production}, \yTe/\ySc/{Technology},
+            \ySc/\yRe/{Science}, \yRe/\yEnd/{Resources}}{%
+            \node[anchor=west, align=left, font=\rmrowfont] at (\xA+0.14, {((\ya)+(\yb))/2}) {\lbl};
+        }
+
+    % =========================================================================
+    %  Strategic goals (one merged cell per block; bold only for the headline)
+    % =========================================================================
+    \node[goal, fill=rm-biz, draw=rm-biz-line, minimum height={((\yMa)-(\yPr))*1cm-0.36cm}]
+    at ({(\xG+\xE)/2}, {((\yMa)+(\yPr))/2})
+    {Herbicide-free \textbf{standard for large vegetable farms} (US/EU,
+        ≥\,\TgtShareLong\,\% of new machines); mid-size farms lease; payback ≤\,3\,y at
+        ≥\,420\,ha/yr, price ≤\,€\AsmPrice M (targets)};
+    \node[goal, fill=rm-des, draw=rm-des-line, minimum height={((\yPr)-(\yTe))*1cm-0.36cm}]
+    at ({(\xG+\xE)/2}, {((\yPr)+(\yTe))/2})
+    {\textbf{Dose-adaptive LaserWeeder in series:} ≥\,30\,\% less energy per killed
+        weed, ≥\,95\,\% no regrowth, >10,000 weeds/min offline, 0\,L/ha herbicide;
+        leasing and life-cycle services (targets)};
+    \node[goal, fill=rm-tec, draw=rm-tec-line, minimum height={((\yTe)-(\yEnd))*1cm-0.36cm}]
+    at ({(\xG+\xE)/2}, {((\yTe)+(\yEnd))/2})
+    {\textbf{Technology leadership in per-weed laser dosing:} minimum effective energy
+        known for each weed; own IP in dose + thermal control; core AI and data in-house
+        (targets)};
+
+    % =========================================================================
+    %  MARKET: segment sequence large farms -> mid-size pilot -> roll-out -> small
+    % =========================================================================
+    \node[biz, past] at (\xPc, {((\yMa)+(\yBu))/2})
+    {Leader in laser weeding: 200+ customers, 15 countries};
+    \node[bul, anchor=north west, text width=\twS] (maS1) at (\xS+\pl, \yMa-\pt)
+    {\bul Pilots on large vegetable farms (US/EU)};
+    \node[bul, below=0.03 of maS1.south west, anchor=north west, text width=\twS] (maS2)
+    {\bul 20 Jan 2027: EU Machinery Regulation $\rightarrow$ R8};
+    \node[que, below=0.06 of maS2.south west, anchor=north west, text width=\twS]
+    {? Farm consent for dose data (EU Data Act) \res{by \msS{3}, in pilot contracts}};
+    \node[bul, anchor=north west, text width=\twS] (maM1) at (\xM+\pl, \yMa-\pt)
+    {\bul Launch to large farms: +25\% ha/h sells it};
+    \node[bul, below=0.03 of maM1.south west, anchor=north west, text width=\twS] (maM2)
+    {\bul First new segment: mid-size farms, leasing pilot \msS{6}};
+    \node[que, below=0.06 of maM2.south west, anchor=north west, text width=\twS]
+    {? A rival sells per-weed laser dosing first (Escarda)? \res{watch, check at \kdS{5}}};
+    \node[bul, anchor=north west, text width=\twL] (maL1) at (\xL+\pl, \yMa-\pt)
+    {\bul Mid-size roll-out \kdS{7}, then small farms and more crops (zero-shot model)};
+    \node[bul, below=0.03 of maL1.south west, anchor=north west, text width=\twL] (maL2)
+    {\bul Option: crop care, if trials pay off};
+    \node[que, below=0.06 of maL2.south west, anchor=north west, text width=\twL]
+    {? Labour, glyphosate, autonomy rules, EU demand? \res{review 2030--32}};
+
+    % =========================================================================
+    %  BUSINESS: bottom line = decisions on the timeline (1; 6 -> pilot -> 7)
+    % =========================================================================
+    \node[biz, past] at (\xPc, {((\yBu)+(\yPr))/2})
+    {Machine sale (\textasciitilde€1M) + software; revenue >\$100M};
+    \node[biz, anchor=north west, text width=\twS] (buS1) at (\xS+\pl, \yBu-\pt)
+    {Invest: dosing in-house, Futonics JDA, IPG test};
+    \node[que, below=0.06 of buS1.south west, anchor=north west, text width=\twS] (buS2)
+    {? Development cost not estimated \res{by month 3}};
+    \coordinate (lineB) at (0, \yPr+0.40);
+    \node[kd] (kd1) at (\xS+0.47,0 |- lineB) {1};
+    \node[bul, anchor=west] at ($(kd1.east)+(0.12,0)$)
+    {Escarda patent: design around or license};
+    \node[biz, anchor=north west, text width=10.89cm] (buM1) at (\xM+\pl, \yBu-\pt)
+    {Sale of dose-adaptive LaserWeeder via dealers};
+    \node[que, below=0.06 of buM1.south west, anchor=north west] (buM2)
+    {A: +25\% ha/h $\rightarrow$ payback 3.0 $\rightarrow$ 2.4 years \res{by \kdS{5}}};
+    \node[bul, below=0.03 of buM2.south west, anchor=north west] (buM3)
+    {\bul Patent: dose + energy/thermal control};
+    \node[ms] (ms6) at (\xM+0.42,0 |- lineB) {6};
+    \node[biz, anchor=west, text width=4.3cm] (lease1) at ($(ms6.east)+(0.1,0)$)
+    {Leasing pilot with mid-size farms};
+    \node[kd] (kd7) at (\xL+0.1,0 |- lineB) {7};
+    \node[biz, anchor=west, text width=4.45cm] (lease2) at ($(kd7.east)+(0.1,0)$)
+    {Leasing / pay-per-field roll-out};
+    \node[que, anchor=north west, text width=\twL] (buL1) at (\xL+\pl,0 |- buM2.north)
+    {? Does €800/ha/yr still hold? \res{by \kdS{5}, \kdS{7}}};
+
+    % =========================================================================
+    %  PRODUCT: NPD -> field gate 4 -> launch gate 5 -> on the market
+    % =========================================================================
+    \node[mktt, past] at (\xPc, {((\yPr)+(\ySe))/2})
+    {LaserWeeder G2 (2025): fixed dose, 24 GPUs, up to 99\% kill};
+    \node[mktt, anchor=north west, text width=7.64cm, align=left] (g2bar) at (\xS+\pl, \yPr-0.15)
+    {\hspace*{0.55cm}LaserWeeder G2 on the market (fixed dose)};
+    \node[npd, below=0.13 of g2bar.south west, anchor=north west, text width=3.9cm] (npd1)
+    {NPD dose-adaptive LaserWeeder};
+    \node[kd] (kd4) at (\xC,0 |- npd1.center) {4};
+    \node[kd] (kd5) at (\xM+0.42,0 |- npd1.center) {5};
+    \node[mkt, anchor=west, text width=10.19cm] (mkt2) at (\xM+0.85,0 |- npd1.center)
+    {Dose-adaptive LaserWeeder with thulium laser on the market};
+    \node[gate, below=0.12 of npd1.south west, anchor=north west, text width=4.6cm] (gate4)
+    {\kdS{4} Field gate: go if the pilot meets R2 (≥\,95\,\% kill) and R3
+        (≥\,30\,\% less energy)};
+    \node[que, anchor=north west] (prM1) at ($(mkt2.south west)+(0,-0.1)$)
+    {? Dose update for the G2 fleet? \res{decided at \kdS{5}}};
+    \node[gate, below=0.1 of prM1.south west, anchor=north west, text width=4.75cm] (gate5)
+    {\kdS{5} Launch gate: go if the 2028 pre-series season meets R1--R8};
+    \coordinate (prLtop) at (\xL+\pl,0 |- mkt2.south);
+    \node[opt, anchor=north west, text width=\twL] (prL1) at ($(prLtop)+(0,-0.1)$)
+    {NPD crop care: multispectral + nozzles};
+    \node[que, below=0.05 of prL1.south west, anchor=north west, text width=\twL]
+    {? Broadacre crops (corn, soy)? \res{review 2030--32}};
+
+    % =========================================================================
+    %  SERVICES
+    % =========================================================================
+    \node[des, past] at (\xPc, {((\ySe)+(\yPc))/2})
+    {Ops Center, OTA model updates, field service};
+    \node[des, anchor=north west, text width=3.9cm] (seS1) at (\xS+\pl, \ySe-\pt)
+    {Pilot support with lead customers};
+    \node[des, below=\g of seS1.south west, anchor=north west, text width=3.9cm] (seS2)
+    {OTA dose tuning in Ops Center};
+    \node[ms] (ms3) at (\xC,0 |- seS1.center) {3};
+    \node[des, anchor=north west, text width=\twS] (seM1) at (\xM+\pl, \ySe-\pt)
+    {Launch support + dealer field service};
+    \node[des, below=\g of seM1.south west, anchor=north west, text width=\twS]
+    {Modular quick-swap laser modules};
+    \node[opt, anchor=north west, text width=\twL] (seL1) at (\xL+\pl, \ySe-\pt)
+    {Crop-health data services (farm owns data)};
+    \node[des, below=\g of seL1.south west, anchor=north west, text width=\twL]
+    {Take-back + refurbishment of modules};
+
+    % =========================================================================
+    %  PROCESS / PRODUCTION
+    % =========================================================================
+    \node[des, past] at (\xPc, {((\yPc)+(\yTe))/2})
+    {In-house R\&D, build in Seattle; lasers \& GPUs bought};
+    \node[des, anchor=north west, text width=16.84cm] (pcBar) at (\xS+\pl, \yPc-\pt)
+    {Hybrid process: Agile/Scrum for the dosing software + Stage-Gate for the laser
+        hardware (IEC 60825-1)};
+    \node[des, below=\g of pcBar.south west, anchor=north west, text width=4.75cm] (pcS1)
+    {Test plan: energy, kill, 21-day regrowth};
+    \node[bul, below=0.05 of pcS1.south west, anchor=north west, text width=\twS]
+    {\bul EU conformity file + IEC 60825-1 lab test};
+    \node[des, anchor=north west, text width=\twS] (pcM1) at (\xM+\pl,0 |- pcS1.north)
+    {Supply: Futonics main, IPG second source};
+    \node[bul, below=0.05 of pcM1.south west, anchor=north west, text width=\twS]
+    {\bul Freeze dose settings before series start};
+    \node[des, anchor=north west, text width=\twL] (pcL1) at (\xL+\pl,0 |- pcS1.north)
+    {Fleet data, re-validation per update};
+    \node[bul, below=0.05 of pcL1.south west, anchor=north west, text width=\twL]
+    {\bul PCB and metal recycling};
+
+    % =========================================================================
+    %  TECHNOLOGY
+    % =========================================================================
+    \node[tec, past] at (\xPc, {((\yTe)+(\ySc))/2})
+    {240\,W diode lasers, fixed dose\\{\itshape\color{rm-open}A: \textasciitilde20\,J
+                per weed} \res{by month 3}};
+    \node[tec, anchor=north west, text width=4.2cm] (teS1) at (\xS+\pl, \yTe-\pt)
+    {AI-controlled adaptive dosing (TRL 4)};
+    \node[ms] (ms2) at (\xC,0 |- teS1.center) {2};
+    \node[tec, below=\g of teS1.south west, anchor=north west, text width=\twS] (teS2)
+    {Thulium fibre laser test (TRL 6, Futonics)};
+    \node[tec, below=\g of teS2.south west, anchor=north west, text width=\twS] (teS3)
+    {Model compression keeps >10,000 weeds/min};
+    \node[tec, anchor=north west, text width=\twS] (teM1) at (\xM+\pl, \yTe-\pt)
+    {Thulium or diode laser + adaptive dosing in series};
+    \node[npd, below=\g of teM1.south west, anchor=north west, text width=\twS] (teM2)
+    {Own dose + energy/thermal control (patent)};
+    \node[que, below=0.06 of teM2.south west, anchor=north west, text width=\twS]
+    {? NPU instead of 24 GPUs? \res{at fleet scale}};
+    \node[opt, anchor=north west, text width=\twL] (teL1) at (\xL+\pl, \yTe-\pt)
+    {Watch: neuromorphic + event camera, fs lasers};
+    \node[que, below=0.06 of teL1.south west, anchor=north west, text width=\twL]
+    {? Metric changes again (e-waste, repair)? \res{review 2030--32}};
+
+    % =========================================================================
+    %  SCIENCE
+    % =========================================================================
+    \node[tec, past] at (\xPc, {((\ySc)+(\yRe))/2})
+    {Kill depends on energy, species, size; no per-weed dose data};
+    \node[tec, anchor=north west, text width=\twS] (scS1) at (\xS+\pl, \ySc-\pt)
+    {Dose--response curves (species, size, stage)};
+    \node[tec, below=\g of scS1.south west, anchor=north west, text width=\twS] (scS2)
+    {21-day regrowth labels for training};
+    \node[que, below=0.06 of scS2.south west, anchor=north west, text width=\twS]
+    {? Thulium wall-plug efficiency vs.\ diode? \res{by \msS{2}}};
+    \node[tec, anchor=north west, text width=\twS] (scM1) at (\xM+\pl, \ySc-\pt)
+    {Validate on more crops and field conditions};
+    \node[bul, below=0.05 of scM1.south west, anchor=north west, text width=\twS]
+    {\bul Validated settings before launch};
+    \node[tec, anchor=north west, text width=\twL] (scL1) at (\xL+\pl, \ySc-\pt)
+    {Fleet data improves the dose model};
+    \node[que, below=0.06 of scL1.south west, anchor=north west, text width=\twL]
+    {? Do new laser types save more energy? \res{watch}};
+
+    % =========================================================================
+    %  RESOURCES
+    % =========================================================================
+    \node[tec, past] at (\xPc, {((\yRe)+(\yEnd))/2})
+    {AI/ML + laser-control team; 150M-plant dataset};
+    \node[tec, anchor=north west, text width=\twS] (reS1) at (\xS+\pl, \yRe-\pt)
+    {Futonics JDA (18 mo) + IPG test (6 mo)};
+    \node[tec, below=\g of reS1.south west, anchor=north west, text width=\twS] (reS2)
+    {Test rigs + field plots with lead farms};
+    \node[opt, below=\g of reS2.south west, anchor=north west, text width=11.29cm]
+    {Development budget: not estimated yet \res{estimate by month 3}};
+    \node[tec, anchor=north west, text width=\twS] (reM1) at (\xM+\pl, \yRe-\pt)
+    {Supply contracts + larger test fleet};
+    \node[tec, below=\g of reM1.south west, anchor=north west, text width=\twS]
+    {Dealer and service training};
+    \node[tec, anchor=north west, text width=\twL] (reL1) at (\xL+\pl, \yRe-\pt)
+    {Supplier network + data infrastructure};
+    \node[que, below=0.06 of reL1.south west, anchor=north west, text width=\twL]
+    {? NPU/ASIC only at large fleet scale};
+
+    % =========================================================================
+    %  Connections
+    % =========================================================================
+    % critical path (solid navy):
+    %   1 -> NPD (the design-around shapes the pilot machine)
+    %   2 -> 3 -> 4 -> 5 -> on the market;  NPD -> 4;  5 -> 6 -> pilot -> 7 -> roll-out
+    \draw[seq] (kd1.south) -- (kd1.south |- npd1.north);
+    \draw[seq] (ms3.north) -- (kd4.south);
+    \draw[seq] (npd1.east) -- (kd4.west);
+    \draw[seq] (kd4.east) -- (kd5.west);
+    \draw[seq] (kd5.east) -- (mkt2.west);
+    \draw[seq] (kd5.north) -- (ms6.south);
+    \draw[seq] (lease1.east) -- (kd7.west);
+    % dependencies (dashed): resources and science enable technology,
+    % technology enables the launch decision
+    \coordinate (gS) at (\xM-0.13,0);
+    \coordinate (gM) at (\xL-0.13,0);
+    \draw[dep] (reS1.east) -- (reS1.east -| gS) -- (teS2.east -| gS) -- (teS2.east);
+    \draw[dep] (scM1.east) -- (scM1.east -| gM) -- (teM1.east -| gM) -- (teM1.east);
+    \begin{scope}[on background layer]
+        \draw[dep] (teM1.north -| kd5) -- (kd5.south);
+        \draw[seq] (ms2.north) -- (ms3.south);   % passes behind the process bar
+    \end{scope}
+
+    % =========================================================================
+    %  Legend (entries chained left to right)
+    % =========================================================================
+    \begin{scope}[shift={(0,\yEnd-0.34)}]
+        \node[ms, minimum size=0.36cm] (s1) at (0.18,0) {};
+        \node[lg, right=0.1 of s1] (t1) {Milestone};
+        \node[kd, minimum size=0.46cm, right=0.3 of t1] (s2) {};
+        \node[lg, right=0.1 of s2] (t2) {Key decision};
+        \node[lgsw, fill=rm-mkt, right=0.3 of t2] (s3) {};
+        \node[lgsw, fill=rm-mkt-tint, draw=rm-mkt-line!45, right=0.06 of s3] (s3b) {};
+        \node[lg, right=0.1 of s3b] (t3) {On the market: new, existing};
+        \node[lgsw, fill=rm-biz, draw=rm-biz-line, right=0.3 of t3] (s4) {};
+        \node[lg, right=0.1 of s4] (t4) {Business};
+        \node[lgsw, fill=rm-des, draw=rm-des-line, right=0.3 of t4] (s5) {};
+        \node[lg, right=0.1 of s5] (t5) {Design \& production};
+        \node[lgsw, fill=rm-tec, draw=rm-tec-line, right=0.3 of t5] (s6) {};
+        \node[lg, right=0.1 of s6] (t6) {Technology \& resources};
+        \node[lgsw, draw=black, line width=0.7pt, right=0.3 of t6] (s7) {};
+        \node[lg, right=0.1 of s7] (t7) {NPD (new development)};
+        \node[lgsw, draw=gr-muted, dash pattern=on 2.4pt off 1.6pt, right=0.3 of t7] (s8) {};
+        \node[lg, right=0.1 of s8] (t8) {Option / budget open};
+    \end{scope}
+    \begin{scope}[shift={(0,\yEnd-0.68)}]
+        \draw[seq] (0.0,0) -- (0.8,0) coordinate (a1);
+        \node[lg, right=0.1 of a1] (u1) {Critical path};
+        \draw[dep] ($(u1.east)+(0.3,0)$) -- ++(0.8,0) coordinate (a2);
+        \node[lg, right=0.1 of a2] (u2) {Enables (dependency)};
+        \node[lgsw, draw=gr-accent, line width=0.7pt, right=0.3 of u2] (s9) {};
+        \node[lg, right=0.1 of s9] (u3) {Go-if criteria at a gate};
+        \node[lg, right=0.3 of u3] (u4) {\textbullet\enspace Event or step};
+        \node[lg, right=0.3 of u4, text=rm-open, font=\rmfont\itshape] (u5)
+        {? Open question\quad A: Assumption};
+        \node[lg, right=0.15 of u5, text=gr-muted] (u6) {(…) when it is resolved};
+        \node[lg, right=0.3 of u6, text=gr-muted] (u7) {Numbers 1--7: see \cref{tab:milestones}};
+        \node[lg, anchor=east, text=gr-muted] at (\xE,0) {Page \thepage\ of \pageref*{LastPage}};
+    \end{scope}
+\end{tikzpicture}%
+\endgroup%

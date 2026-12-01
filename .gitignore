@@ -1,0 +1,17 @@
+build/
+material/
+
+# LaTeX output if a build ever runs in the project root
+/*.aux
+/*.bbl
+/*.bcf
+/*.blg
+/*-blx.bib
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*.run.xml
+/*.synctex.gz
+/main.pdf
+.DS_Store

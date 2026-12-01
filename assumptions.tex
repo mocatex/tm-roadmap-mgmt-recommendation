@@ -1,0 +1,32 @@
+% ===========================================================================
+%  Business-case numbers (used in the summary box and Section 5)
+% ---------------------------------------------------------------------------
+%  Edit the INPUTS only. The DERIVED figures are recalculated on every build,
+%  so a new sales figure or growth rate updates the summary, the text and
+%  Table 3 together.
+%
+%  Model:   machines sold in year y   = base x (1 + growth)^(y - 2026)
+%           dose-adaptive machines    = machines sold x share with dose control
+%           revenue (EUR million)     = dose-adaptive machines x price
+%  Rounding: whole machines and whole EUR million, halves round up.
+% ===========================================================================
+
+% --- Inputs: assumptions (replace with the sales plan) ----------------------
+\newcommand*{\AsmBaseUnits}{100} % LaserWeeders sold in 2026; fits revenue
+                                 % > $100M (board) at about EUR 1M each
+\newcommand*{\AsmGrowth}{15}     % growth in machines sold per year, in %
+\newcommand*{\AsmPrice}{1.0}     % price per machine, EUR million (G2 level;
+                                 % R1 keeps the price at or below the G2)
+
+% --- Inputs: targets (share of new machines sold with dose control, in %) ---
+\newcommand*{\TgtShareMid}{50}   % 2031, end of the launch window
+\newcommand*{\TgtShareLong}{90}  % 2036, "standard option"
+
+% --- Derived figures (do not edit) ------------------------------------------
+\newcommand*{\BcRound}[1]{\fpeval{floor((#1) + 0.5)}}
+\newcommand*{\BcUnitsMid}{\BcRound{\AsmBaseUnits * (1 + \AsmGrowth/100)^(2031 - 2026)}}
+\newcommand*{\BcUnitsLong}{\BcRound{\AsmBaseUnits * (1 + \AsmGrowth/100)^(2036 - 2026)}}
+\newcommand*{\BcDoseMid}{\BcRound{\BcUnitsMid * \TgtShareMid/100}}
+\newcommand*{\BcDoseLong}{\BcRound{\BcUnitsLong * \TgtShareLong/100}}
+\newcommand*{\BcRevMid}{\BcRound{\BcDoseMid * \AsmPrice}}
+\newcommand*{\BcRevLong}{\BcRound{\BcDoseLong * \AsmPrice}}

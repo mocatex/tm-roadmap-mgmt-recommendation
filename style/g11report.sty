@@ -1,0 +1,272 @@
+%% ==========================================================================
+%%  g11report.sty  --  minimal, clean theme for the G11 roadmap report
+%%  Technology Management HS26, Group 11
+%%
+%%  Format rules this theme enforces (task sheet, M. Kellerhals):
+%%    * A4, margins >= 2 cm (header and footer sit INSIDE the 2 cm margins)
+%%    * every text element >= 11 pt (body, tables, captions, references,
+%%      header, footer); only the roadmap figure uses smaller type
+%%    * no title page: \makereporttitle prints a compact title block
+%%    * header line on every page: group, company, technology field, date
+%%
+%%  Compile with LuaLaTeX (fonts are OpenType, loaded with fontspec).
+%%  Package option:  sansbody  -> body text in Source Sans 3 instead of serif
+%% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/g11report}[2026/11/30 v1.0 G11 minimal report theme]
+
+\RequirePackage{iftex}
+\ifLuaTeX\else
+  \PackageError{style/g11report}%
+    {This theme needs LuaLaTeX}%
+    {Compile with LuaLaTeX, e.g. 'latexmk' (uses .latexmkrc) or set the
+     compiler to LuaLaTeX in your editor / on Overleaf.}
+\fi
+
+\newif\ifgr@sansbody
+\DeclareOption{sansbody}{\gr@sansbodytrue}
+\ProcessOptions\relax
+
+%% --------------------------------------------------------------------------
+%%  Language and fonts
+%% --------------------------------------------------------------------------
+\RequirePackage[british]{babel}
+\RequirePackage{fontspec}
+\setmainfont{SourceSerif4}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-RegularIt,
+  BoldFont       = *-Semibold,
+  BoldItalicFont = *-SemiboldIt,
+  Numbers        = {Lining, Proportional}]
+\setsansfont{SourceSans3}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-RegularIt,
+  BoldFont       = *-Semibold,
+  BoldItalicFont = *-SemiboldIt,
+  Numbers        = {Lining, Proportional}]
+\ifgr@sansbody
+  \renewcommand*{\familydefault}{\sfdefault}
+\fi
+\RequirePackage[protrusion=true, expansion=true, tracking=true]{microtype}
+\RequirePackage{csquotes}
+% the few math symbols (e.g. a minus sign) come from Computer Modern;
+% fix-cm makes it scalable, so odd sizes like 11.05 pt give no font warnings
+\RequirePackage{fix-cm}
+% numbers from assumptions.tex: \num{12345} prints 12,345
+\RequirePackage[mode=text, group-separator={,}, group-minimum-digits=4]{siunitx}
+
+%% --------------------------------------------------------------------------
+%%  Colours (shared with the roadmap figure)
+%% --------------------------------------------------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{gr-ink}      {HTML}{1D2127}  % text
+\definecolor{gr-muted}    {HTML}{5E6672}  % header, footer, secondary text
+\definecolor{gr-rule}     {HTML}{C8CDD5}  % thin rules
+\definecolor{gr-rulestrong}{HTML}{6B7380} % table top/bottom rules
+\definecolor{gr-accent}   {HTML}{22408F}  % navy: numbers, links, decisions
+\definecolor{gr-blue}     {HTML}{3D63D2}  % milestones, "on the market"
+\definecolor{gr-tint}     {HTML}{EEF2FA}  % key box background
+% roadmap perspectives (legend colours of the roadmap)
+\definecolor{rm-biz}      {HTML}{FCE4D0}  \definecolor{rm-biz-line}{HTML}{DE915A}
+\definecolor{rm-des}      {HTML}{E8E5FA}  \definecolor{rm-des-line}{HTML}{8679D6}
+\definecolor{rm-tec}      {HTML}{DDF2E1}  \definecolor{rm-tec-line}{HTML}{58A869}
+\definecolor{rm-mkt}      {HTML}{3D63D2}  \definecolor{rm-mkt-line}{HTML}{2C4DB0}
+\definecolor{rm-mkt-tint} {HTML}{DCE4F7}  % existing product (context, not emphasis)
+\definecolor{rm-open}     {HTML}{BF2E2E}  % open questions
+\definecolor{rm-head}     {HTML}{E7E9ED}  % roadmap header cells
+\color{gr-ink}
+
+%% --------------------------------------------------------------------------
+%%  Page geometry: 2 cm on every side, header and footer included
+%% --------------------------------------------------------------------------
+\RequirePackage[a4paper, hmargin=2cm, top=2cm, bottom=2cm,
+                includehead, includefoot,
+                headheight=15pt, headsep=0.45cm, footskip=0.85cm]{geometry}
+\RequirePackage{pdflscape}
+\RequirePackage{afterpage}
+
+%% --------------------------------------------------------------------------
+%%  Paragraphs: block paragraphs with a small gap, no indent
+%% --------------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3\baselineskip plus 2pt minus 1pt}
+\linespread{1.0}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\frenchspacing
+
+%% --------------------------------------------------------------------------
+%%  Headings: sans semibold, accent-coloured numbers
+%% --------------------------------------------------------------------------
+\setkomafont{disposition}{\sffamily\bfseries\color{gr-ink}}
+\setkomafont{section}{\fontsize{13.5}{16}\selectfont}
+\setkomafont{subsection}{\normalsize}
+\setkomafont{paragraph}{\normalsize}
+\renewcommand*{\sectionformat}{\textcolor{gr-accent}{\thesection}\hspace{0.55em}}
+\renewcommand*{\subsectionformat}{\textcolor{gr-accent}{\thesubsection}\hspace{0.5em}}
+\RedeclareSectionCommand[
+  beforeskip = 0.85\baselineskip plus 0.2\baselineskip minus 0.2\baselineskip,
+  afterskip  = 0.2\baselineskip]{section}
+\RedeclareSectionCommand[
+  beforeskip = 0.45\baselineskip plus 0.1\baselineskip minus 0.1\baselineskip,
+  afterskip  = 0.05\baselineskip]{subsection}
+\setcounter{secnumdepth}{2}
+
+% light run-in label for the guide's field names (Drivers, Needs, ...)
+\newcommand*{\field}[1]{\textit{#1.}\enspace}
+
+%% --------------------------------------------------------------------------
+%%  Header and footer (11 pt, muted)
+%% --------------------------------------------------------------------------
+\RequirePackage{lastpage}
+\RequirePackage{needspace}
+\RequirePackage[headsepline=0.4pt, footsepline=false]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\sffamily\normalsize\color{gr-muted}}
+\setkomafont{pagenumber}{}
+\addtokomafont{headsepline}{\color{gr-rule}}
+\newcommand*{\gr@group}{Group}
+\newcommand*{\gr@company}{Company}
+\newcommand*{\gr@field}{Technology field}
+\newcommand*{\gr@date}{\today}
+\newcommand*{\reportgroup}[1]{\renewcommand*{\gr@group}{#1}}
+\newcommand*{\reportcompany}[1]{\renewcommand*{\gr@company}{#1}}
+\newcommand*{\reportfield}[1]{\renewcommand*{\gr@field}{#1}}
+\newcommand*{\reportdate}[1]{\renewcommand*{\gr@date}{#1}}
+% left: group in accent, company in ink, field in muted grey; the change in
+% colour and weight separates the three parts, so no separator glyphs
+\newcommand*{\gr@sep}{\hspace{1.1em}}
+\ihead{{\color{gr-accent}\bfseries\gr@group}\gr@sep
+  {\color{gr-ink}\gr@company}\gr@sep\gr@field}
+\ohead{\gr@date}
+\cfoot{\pagemark\,/\,\pageref*{LastPage}}
+\pagestyle{scrheadings}
+
+%% --------------------------------------------------------------------------
+%%  Title block (no title page)
+%% --------------------------------------------------------------------------
+\newcommand*{\gr@kicker}{}
+\newcommand*{\gr@title}{}
+\newcommand*{\gr@subtitle}{}
+\newcommand*{\gr@to}{}
+\newcommand*{\gr@from}{}
+\newcommand*{\reportkicker}[1]{\renewcommand*{\gr@kicker}{#1}}
+\newcommand*{\reporttitle}[1]{\renewcommand*{\gr@title}{#1}}
+\newcommand*{\reportsubtitle}[1]{\renewcommand*{\gr@subtitle}{#1}}
+\newcommand*{\reportto}[1]{\renewcommand*{\gr@to}{#1}}
+\newcommand*{\reportfrom}[1]{\renewcommand*{\gr@from}{#1}}
+\newcommand*{\makereporttitle}{%
+  \begingroup
+  \sffamily\raggedright
+  {\normalsize\color{gr-accent}\textls[60]{\MakeUppercase{\gr@kicker}}\par}
+  \vspace{0.15\baselineskip}
+  {\fontsize{19}{22.5}\selectfont\bfseries\gr@title\par}
+  \ifx\gr@subtitle\@empty\else
+    \vspace{0.2\baselineskip}
+    {\fontsize{12.5}{15}\selectfont\color{gr-muted}\gr@subtitle\par}
+  \fi
+  \vspace{0.45\baselineskip}
+  {\normalsize
+   \begin{tabular}{@{}>{\color{gr-muted}}l@{\hspace{0.8em}}p{0.84\linewidth}@{}}
+     To   & \gr@to\\
+     From & \gr@from
+   \end{tabular}\par}
+  \endgroup
+  \vspace{0.2\baselineskip}
+  {\color{gr-rule}\rule{\linewidth}{0.4pt}}\par
+  \vspace{0.1\baselineskip}}
+
+%% --------------------------------------------------------------------------
+%%  Lists
+%% --------------------------------------------------------------------------
+\RequirePackage{enumitem}
+\setlist{itemsep=0.12\baselineskip, parsep=0pt, topsep=0.15\baselineskip,
+         partopsep=0pt, leftmargin=1.25em}
+\setlist[itemize]{label={\color{gr-accent}\rule[0.22ex]{0.34em}{0.34em}}}
+\setlist[enumerate]{label={\sffamily\bfseries\color{gr-accent}\arabic*}, leftmargin=1.35em}
+
+%% --------------------------------------------------------------------------
+%%  Tables: booktabs, no vertical rules, 11 pt
+%% --------------------------------------------------------------------------
+\RequirePackage{array, booktabs, tabularx}
+\setlength{\heavyrulewidth}{0.6pt}
+\setlength{\lightrulewidth}{0.35pt}
+\setlength{\aboverulesep}{0.35ex}
+\setlength{\belowrulesep}{0.5ex}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{gr-rulestrong}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand*{\tabhead}[1]{\textsf{\bfseries #1}}
+\newcommand*{\midrulelight}{\arrayrulecolor{gr-rule}\midrule\arrayrulecolor{gr-rulestrong}}
+
+%% --------------------------------------------------------------------------
+%%  Captions: label in accent sans, text 11 pt
+%% --------------------------------------------------------------------------
+\setkomafont{caption}{\normalsize}
+\setkomafont{captionlabel}{\sffamily\bfseries\color{gr-accent}}
+\renewcommand*{\captionformat}{\enskip}
+\setcapindent{0pt}
+\setlength{\abovecaptionskip}{0.3\baselineskip}
+\setlength{\belowcaptionskip}{0.3\baselineskip}
+
+%% --------------------------------------------------------------------------
+%%  Graphics, TikZ, milestone and decision markers
+%% --------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{float}% [H] placement: exact positions on a 6-page budget
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta, shapes.geometric, backgrounds}
+% circle = milestone, diamond = key decision (same look as in the roadmap)
+\newcommand*{\milestone}[1]{%
+  \smash{\tikz[baseline=(m.base)]\node[circle, fill=gr-accent, text=white,
+    inner sep=0pt, minimum size=1.32em, font=\sffamily\bfseries\normalsize] (m) {#1};}}
+\newcommand*{\decision}[1]{%
+  \smash{\tikz[baseline=(m.base)]\node[diamond, fill=gr-accent, text=white,
+    inner sep=0pt, minimum size=1.62em, font=\sffamily\bfseries\normalsize] (m) {#1};}}
+
+%% --------------------------------------------------------------------------
+%%  Key box (management summary)
+%% --------------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{keybox}[1][]{enhanced, sharp corners, boxrule=0pt,
+  colback=gr-tint, colframe=gr-accent, leftrule=2.4pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=0.35\baselineskip, after skip=0.5\baselineskip,
+  parbox=false, #1}
+
+%% --------------------------------------------------------------------------
+%%  References: biblatex, numeric, 11 pt
+%% --------------------------------------------------------------------------
+\RequirePackage[backend=bibtex, style=numeric-comp,
+  maxbibnames=3, minbibnames=1, giveninits=true, uniquename=false,
+  url=true, doi=true, isbn=false, eprint=false, urldate=comp,
+  date=year]{biblatex}
+\renewcommand*{\bibfont}{\normalsize\raggedright}
+\setlength{\bibitemsep}{0.08\baselineskip}
+\setlength{\biblabelsep}{0.55em}
+\setcounter{biburlnumpenalty}{100}
+\AtEveryBibitem{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}%
+  \clearlist{language}}
+\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat[online]{title}{#1}
+\DeclareFieldFormat[patent]{title}{#1}
+\defbibheading{grbib}[References]{%
+  \section*{#1}}
+\defbibnote{grbibnote}{\textcolor{gr-muted}{Web sources accessed between
+  September and November 2026.}}
+
+%% --------------------------------------------------------------------------
+%%  Links and cross references
+%% --------------------------------------------------------------------------
+\RequirePackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=gr-accent, citecolor=gr-accent,
+  urlcolor=gr-accent, pdfcreator={LuaLaTeX, g11report theme}}
+\urlstyle{same}
+\RequirePackage[capitalise, noabbrev]{cleveref}
+
+\endinput

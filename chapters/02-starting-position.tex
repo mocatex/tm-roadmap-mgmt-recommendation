@@ -1,0 +1,22 @@
+% ---------------------------------------------------------------------------
+%  2  Where are we now? (Past column of the roadmap)
+% ---------------------------------------------------------------------------
+\section{Where are we now?}\label{sec:now}
+Carbon Robotics (Seattle, founded 2018) reports revenue above \$100~million for 2026
+and more than 200 customers in 15 countries~\cite{carbon-web}. The LaserWeeder G2 (2025)
+detects weeds with deep-learning models on 24 NVIDIA GPUs and kills them offline with
+240\,W diode lasers; by our own figures it handles up to 10,000 weeds per minute at up
+to 99\% kill~\cite{carbon-g2}. It sells from about €1~million, and the EU CAP Network
+reports savings of about €800 per hectare and year, with a payback \enquote{as short
+    as 3 years}~\cite{eucap}. Competitors such as Ecorobotix and John Deere See \& Spray still
+spray herbicide.
+
+Our first plan was to replace the GPUs with NPUs, which promised about three times the
+computing power per watt. We dropped that plan after an energy check. By our estimate the GPUs
+draw 1.5--3\,kW, 2--4\% of the rated PTO power, and the NPU throughput we had assumed
+was not confirmed by datasheets. In a life-cycle assessment of a four-laser weeding
+robot, the laser source caused 52\% of the use-phase impact, and cutting the dose from
+20\,J to 5\,J per weed lowered that impact by about 36\%~\cite{krupanek2024}. The
+energy goes into the laser dose, so our target metric is now electrical energy per
+killed weed. The G2 fires one fixed dose, and we have neither validated doses per weed
+type nor a measured energy baseline.
