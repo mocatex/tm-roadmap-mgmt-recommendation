@@ -2,10 +2,10 @@
 %  4  The roadmap 2026-2036: figure, walk-through by perspective, milestones
 % ---------------------------------------------------------------------------
 \section{The roadmap 2026--2036}\label{sec:roadmap}
-\Cref{fig:roadmap} shows the roadmap. The plan first proves dose control in our existing segment (2027--28),
-then launches it with a new laser (2029--31) and widens the market from 2032.
-\Cref{tab:milestones} lists the milestones and key decisions with the evidence each
-one needs.
+\Cref{fig:roadmap} shows the roadmap. First, the plan proves dose control with our existing customer segment, who are
+large vegetable farms in the US and EU (2027--28), then launches it with the picked laser technology (2029--31) (lab gate),
+and finally widens the market from 2032 onward. \Cref{tab:milestones} lists the milestones and key decisions
+with the required evidence each one needs.
 
 % roadmap on its own A4 landscape page (placed after the current page)
 \afterpage{%
@@ -26,39 +26,39 @@ one needs.
     \renewcommand{\arraystretch}{1.22}
     \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.65cm} P{1.6cm} P{3.9cm} L P{3.4cm}@{}}
         \toprule
-                      & \tabhead{When} & \tabhead{Milestone or decision}              & \tabhead{Evidence required}                                               & \tabhead{Owner}                      \\
+                      & \tabhead{When}      & \tabhead{Milestone or decision}                                & \tabhead{Evidence required}                                                                      & \tabhead{Owner}                      \\
         \midrule
-        \decision{1}  & m3--6, 2027    & Escarda patent: design around or license     & claim chart by month~3; any licence before the pilot machine              & AI/ML and Laser Control              \\
-        \milestone{2} & m6, 2027       & Lab gate: Futonics, IPG, diode               & beats the diode on energy per killed weed at the plug                     & Advanced Engineering                 \\
-        \milestone{3} & m6--12, 2027   & Field pilot with lead customers              & after \decision{1} and \milestone{2}; logs energy, kills, 21-day regrowth & AI/ML and Laser Control              \\
-        \decision{4}  & m12, Jan 2028  & Field gate: pre-series, Futonics supply      & pilot meets R2 (≥\,95\% kill) and R3 (≥\,30\% less energy)                & AI/ML and Laser Control, Procurement \\
-        \decision{5}  & early 2029     & Launch go/no-go (Stage-Gate)                 & 2028 pre-series season meets R1--R8; payback recalculated                 & Executive team                       \\
-        \milestone{6} & 2030           & Leasing pilot: mid-size farms, a few dealers & launch machines in use; dealer financing ready                            & Sales, dealers                       \\
-        \decision{7}  & 2032           & Leasing roll-out to mid-size farms           & pilot farms pay back within 3 years; residual value as planned            & Executive team, Sales                \\
+        \decision{1}  & Mar--Jun, 2027      & Escarda patent: Decide whether to design around or license     & Claim chart by Month~3; license secured (if needed) prior to building pilot machine              & AI/ML and Laser Control              \\
+        \milestone{2} & Jun, 2027           & Lab gate: Compare Futonics, IPG, and diode lasers              & Candidate beats diode baseline on kill energy efficiency                                         & Advanced Engineering                 \\
+        \milestone{3} & Jun--Dec, 2027      & Field pilot with lead customers                                & Runs after \decision{1} and \milestone{2}; logs energy used, kill rate, and 21-day weed regrowth & AI/ML and Laser Control              \\
+        \decision{4}  & Dec 2027--Jan 2028  & Field gate: Approve pre-series build and Futonics supply       & Field pilot achieves R2 (≥\,95\% kill rate) and R3 (≥\,30\% energy reduction)                    & AI/ML and Laser Control, Procurement \\
+        \decision{5}  & early 2029          & Commercial launch go/no-go (Stage-Gate)                        & 2028 pre-series season meets R1--R8; payback model updated and recalculated                      & Executive team                       \\
+        \milestone{6} & 2030                & Leasing pilot with select dealers and mid-size farms           & Launched machines are in use; dealer financing ready                                             & Sales, dealers                       \\
+        \decision{7}  & 2032                & Leasing roll-out to mid-size farms                             & Farms from the leasing pilot reach pay back within 3 years; residual value matches plan          & Executive team, Sales                \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-\field{Market and business} We run the pilots with large vegetable farms in the US and
-EU, and the launch in 2029 strengthens this segment, because 25\% more hectares per hour
-shortens the payback. Mid-size farms come next, in two steps. A leasing pilot with a few
-dealers in 2030~\milestone{6} tests payback, residual value and credit risk; only if it
-pays back do we roll out leasing and pay-per-field from 2032~\decision{7}. Small farms
-and more crops follow with the zero-shot plant model, and crop-health data become a
-service.
+\field{Market and business} Initial pilots target large-scale vegetable farms in the US and EU.
+The 2029 commercial launch strengthens our position in this core segment, as a 25\% increase in hectares
+covered per hour shortens the customer payback from 3.0 to 2.4 years (assuming operations are constrained
+by the weeding window). Mid-size farms follow in two phases: a 2030 leasing pilot~\milestone{6} with selected
+dealers will test payback, residual value, and credit risk. Only if it pays back,
+then we do roll out leasing and pay-per-field models starting from 2032~\decision{7}. From there,
+we will expand to smaller farms and additional crop types using our zero-shot plant model, while monetizing
+crop-health data as a service.
 
-\field{Product, services and process} The G2 keeps selling with its fixed dose until
-the new machine launches after the go/no-go decision in 2029~\decision{5}, which also
-decides on a dose update for the installed fleet. We develop the dose models with Agile/Scrum and the laser hardware with
-Stage-Gate under IEC 60825-1. Services move from pilot support and
-over-the-air dose tuning to dealer service, quick-swap laser modules and module
-take-back.
+\field{Product, services and process} The current LaserWeeder G2 will continue selling with fixed-dose capabilities until
+the next-generation machine launches following the 2029 go/no-go decision~\decision{5}, which also
+decides whether we release a dose-control update for the existing fleet. On the development side,
+dose models are built using Agile/Scrum, while laser hardware follows a Stage-Gate process compliant with IEC 60825-1.
+Our service model will evolve accordingly, shifting from hands-on pilot support and over-the-air dose tuning to
+dealer-led maintenance, quick-swap laser modules, and a module take-back program.
 
-\field{Technology, science and resources} The critical path starts here. The patent
-decision~\decision{1} shapes the pilot machine and the lab gate~\milestone{2} picks its
-laser, so both come before the field pilot~\milestone{3}. The pilot data decide the
-field gate~\decision{4}, which releases the pre-series machines and the Futonics supply
-contract. A full 2028 season with these machines gives the evidence for the launch
-decision~\decision{5}. Dose--response curves and regrowth labels (21 days per label)
-feed the dose model.
-
+\field{Technology, science and resources} The roadmap's critical path begins here. Because the patent
+decision~\decision{1} shapes the pilot machine, and the lab gate~\milestone{2} selects its
+laser, both must precede the field pilot~\milestone{3}. Based on the field pilot data, we get the required evidence
+to decide on the field gate~\decision{4}, which authorizes the release of pre-series machines and
+the Futonics supply contract. Running these pre-series units through a full 2028 season will generate the
+empirical evidence required for the 2029 launch decision~\decision{5}, while dose-response curves and
+regrowth labels (21 days per label) continuously train and refine the dose model.

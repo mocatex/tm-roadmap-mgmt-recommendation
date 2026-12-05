@@ -115,7 +115,7 @@
     at ({(\xG+\xE)/2}, {((\yMa)+(\yPr))/2})
     {Herbicide-free \textbf{standard for large vegetable farms} (US/EU,
         ≥\,\TgtShareLong\,\% of new machines); mid-size farms lease; payback ≤\,3\,y at
-        ≥\,420\,ha/yr, price ≤\,€\AsmPrice M (targets)};
+        ≥\,417\,ha/yr, price ≤\,€\AsmPrice M (targets)};
     \node[goal, fill=rm-des, draw=rm-des-line, minimum height={((\yPr)-(\yTe))*1cm-0.36cm}]
     at ({(\xG+\xE)/2}, {((\yPr)+(\yTe))/2})
     {\textbf{Dose-adaptive LaserWeeder in series:} ≥\,30\,\% less energy per killed
@@ -191,7 +191,7 @@
     \node[kd] (kd4) at (\xC,0 |- npd1.center) {4};
     \node[kd] (kd5) at (\xM+0.42,0 |- npd1.center) {5};
     \node[mkt, anchor=west, text width=10.19cm] (mkt2) at (\xM+0.85,0 |- npd1.center)
-    {Dose-adaptive LaserWeeder with thulium laser on the market};
+    {Dose-adaptive LaserWeeder on the market (laser picked at \msS{2})};
     \node[gate, below=0.12 of npd1.south west, anchor=north west, text width=4.6cm] (gate4)
     {\kdS{4} Field gate: go if the pilot meets R2 (≥\,95\,\% kill) and R3
         (≥\,30\,\% less energy)};
@@ -263,7 +263,7 @@
     \node[npd, below=\g of teM1.south west, anchor=north west, text width=\twS] (teM2)
     {Own dose + energy/thermal control (patent)};
     \node[que, below=0.06 of teM2.south west, anchor=north west, text width=\twS]
-    {? NPU instead of 24 GPUs? \res{at fleet scale}};
+    {? NPU instead of GPUs? \res{if GPU cost hurt}};
     \node[opt, anchor=north west, text width=\twL] (teL1) at (\xL+\pl, \yTe-\pt)
     {Watch: neuromorphic + event camera, fs lasers};
     \node[que, below=0.06 of teL1.south west, anchor=north west, text width=\twL]
@@ -307,7 +307,7 @@
     \node[tec, anchor=north west, text width=\twL] (reL1) at (\xL+\pl, \yRe-\pt)
     {Supplier network + data infrastructure};
     \node[que, below=0.06 of reL1.south west, anchor=north west, text width=\twL]
-    {? NPU/ASIC only at large fleet scale};
+    {? ASIC instead of GPUs? \res{only at large fleet scale}};
 
     % =========================================================================
     %  Connections
