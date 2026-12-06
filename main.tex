@@ -7,7 +7,7 @@
 %  Limits: 6 pages incl. figures and sources, A4, >= 11 pt, margins >= 2 cm,
 %          no title page, no appendix, header line on page 1.
 % ---------------------------------------------------------------------------
-\documentclass[a4paper, fontsize=11pt, parskip=false]{scrartcl}
+\documentclass[a4paper, fontsize=11.05pt, parskip=false]{scrartcl}  % KOMA "11pt" is 10.95 pt: too small for the format rule
 \usepackage{style/g11report}
 \addbibresource{references.bib}
 \input{assumptions}   % business-case inputs; derived figures recalculate on build
@@ -41,14 +41,12 @@
 
 \printbibliography[heading=grbib, prenote=grbibnote]
 
-\section*{Declaration of AI usage}
-During the preparation of this report, generative AI tools were used for drafting,
-graphic generation, and linguistic refinement. Specifically, Anthropic Claude Code
-(Opus 5.5) was used to create the initial structural draft of the report and to
-translate the group's Miro board into the TikZ code for Figure 1.
-Google Gemini (Neon + Hydrogen) and LanguageTooler LanguageTool were used for proofreading and
-improving the clarity of the written text. All AI-generated outputs were reviewed,
-edited, and verified by the team. Full responsibility for the final content,
-strategic analysis, and accuracy of this report remains entirely with the authors.
+% AI declaration: short run-in paragraph after the sources (saves the heading space)
+\medskip\noindent
+\textbf{Declaration of AI use:}\enspace Anthropic Claude Code (Opus 5.5) created the
+first structural draft of this report and translated our Miro board into the TikZ code
+for \cref{fig:roadmap}. Google Gemini (Neon + Hydrogen) and LanguageTool helped with
+proofreading. We reviewed, edited and checked all AI output and take full responsibility
+for the content.
 
 \end{document}

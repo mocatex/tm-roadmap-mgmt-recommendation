@@ -4,22 +4,35 @@
 \section{Why, what and how}\label{sec:wwh}
 
 \subsection{Why: drivers, strategy and needs}
-\textbf{Drivers} With increasing labour shortage, herbicide-resistant weeds and distrust of herbicides, the demand for chemical-free weeding raises, whereas cheap H-2A labour and a glyphosate protecting policy slows it don in the US (PESTEL). The EU Machinery Regulation applying from 2027 demands a declaration of conformity 
-(R8)~\cite{eu-machinery} and laser safety tests under IEC 60825-1~\cite{iec60825}.
-Under the Data Act, connected products sold in the EU must give users access to their data, so training on farm data needs the farm’s consent ~\cite{eu-dataact}. As of now the EU does not have a binding pesticide target.
+\field{Drivers} Labour shortage, herbicide-resistant weeds and distrust of herbicides
+raise the demand for chemical-free weeding, even without a binding EU pesticide target;
+cheap H-2A labour and a policy that protects
+glyphosate slow it down in the US (PESTEL). The EU Machinery Regulation applies from
+2027, so EU sales need a declaration of conformity (R8)~\cite{eu-machinery} and laser
+safety tests under IEC 60825-1~\cite{iec60825}. Under the Data Act, connected products
+sold in the EU must give users access to their data, so training on farm data needs the
+farm's consent~\cite{eu-dataact}.
 
-\textbf{Strategy} As the detection, targeting and dose control is the key in the LaserWeeder, we keep those inhouse, and work with partners on laser sources (Golden Circle, make-buy-collaborate). Large vegetable farms with high labour costs come first, since their payback is fastest; mid-size farms follow through leasing or pay-per-field.
+\field{Strategy} Detection, targeting and dose control set the LaserWeeder apart, so we
+keep them in-house and work with partners on laser sources (Golden Circle,
+make-buy-collaborate). Large vegetable farms with high labour costs come first, because
+their payback is fastest; mid-size farms follow through leasing or pay-per-field.
 
-\textbf{Needs} Farm owners want weed control that costs less than hand weeding and pays
-back within few years. The machinery must operate reliable without breakdowns in heat and dust. Smaller farms and dealers need a price they can finance (value proposition). The impact assessment shows benefits through no herbicide in soil and water, repairable modules against e-waste. And impact through herbicide producers and hand-weeding crews who lose work.
+\field{Needs} Farm owners want weed control that costs less than hand weeding and pays
+back within three years. The machine must run without breakdowns in heat and dust, and
+smaller farms and dealers need a price they can finance (value proposition). On the
+impact side, no herbicide reaches soil and water and repairable modules cut e-waste, but
+herbicide producers and hand-weeding crews lose work.
 
 \subsection{What: form, functions and performance}
-\textbf{Form} The next LaserWeeder keeps the G2 platform and adds an AI-controlled dosing
-subsystem and, if it passes the lab gate, a new laser source. As additional financing model we also test leasing from 2030 onward. \textbf{Functions} For each weed the subsystem reads position, size and class from
-the vision system, computes the lowest dose that still kills it and sets laser power and exposure time in real time, offline. It logs the energy per weed and monitors the
-laser temperature. \textbf{Performance} \Cref{tab:targets} lists the targets. Until we have measured the G2, R3 uses the 20\,J per weed reported by Krupanek et
-al.~\cite{krupanek2024}, so the target is 14\,J or less. The business case rests on R5:
-25\% more hectares per hour cut the payback from 3.0 to 2.4 years.
+\field{Form} The next LaserWeeder keeps the G2 platform and adds an AI-controlled dosing
+subsystem and, if it passes the lab gate, a new laser source. From 2030 we also test
+leasing. \field{Functions} For each weed the subsystem reads position, size and class
+from the vision system, computes the lowest dose that still kills it and sets laser power
+and exposure time in real time, offline. It logs the energy per weed and monitors the
+laser temperature. \field{Performance} \Cref{tab:targets} lists the targets. Until we
+have measured the G2, R3 uses the 20\,J per weed reported by Krupanek et
+al.~\cite{krupanek2024}, so the target is 14\,J or less.
 
 \begin{table}[H]
     \captionabove{Targets and acceptance tests from our product requirements}\label{tab:targets}
@@ -40,20 +53,25 @@ al.~\cite{krupanek2024}, so the target is 14\,J or less. The business case rests
 \end{table}
 
 \subsection{How: solutions, capabilities and resources}
-\textbf{Solutions} The dosing software is our own (TRL~4) with today's diode laser as the reference. Water-rich plant tissue absorbs the 2\,µm light of a thulium fibre laser well with Futonics building such a laser for the EU project WeLASER. Their weeder reached TRL~7~\cite{welaser}, and IPG sells thulium lasers for industry (TRL~9), but not yet specially for weeding~\cite{ipg-tlr}. Model compression keeps 10,000 weeds per minute on today's
-GPUs whereas NPUs remain an option at large fleet volumes. Our Espacenet search found per-weed dose control already disclosed by Escarda~\cite{escarda-h1} and by Chinese
-universities and institutes, so we will not patent the general idea. We design around
-Escarda's patent, whose first claim names a 955--995\,nm laser diode, and patent the
-narrower combination of dose with energy and thermal control, the sub-area our search
-found least covered. We protect calibration data and models as trade secrets.
+\field{Solutions} The dosing software is our own (TRL~4); today's diode laser is the
+reference. Water-rich plant tissue absorbs the 2\,µm light of a thulium fibre laser
+well. Futonics built such a laser for the EU project WeLASER, whose weeder reached
+TRL~7~\cite{welaser}; IPG sells thulium lasers for industry (TRL~9), not yet for
+weeding~\cite{ipg-tlr}. Model compression keeps 10,000 weeds per minute on today's GPUs,
+and NPUs remain an option at large fleet volumes. Our Espacenet search found per-weed
+dose control already disclosed by Escarda~\cite{escarda-h1} and by Chinese universities
+and institutes, so we will not patent the general idea. We design around Escarda's
+patent, whose first claim names a 955--995\,nm laser diode, and patent the narrower
+combination of dose with energy and thermal control, the sub-area our search found
+least covered. Calibration data and models stay trade secrets.
 
-\textbf{Capabilities} We are strong in AI, vision, targeting and real-time laser
-control. Whereas for laser sources, optics and thermal design we only integrate, so we bring
-in partners. The AI/ML and Laser Control team in Advanced Engineering owns the dose
-control and the partner relations. It sets the test gates and runs the joint tests,
-to limit \enquote{not invented here} resistance.
+\field{Capabilities} We are strong in AI, vision, targeting and real-time laser
+control. For laser sources, optics and thermal design we only integrate, so we bring in
+partners. The AI/ML and Laser Control team in Advanced Engineering owns dose control and
+the partner relations; it sets the test gates and runs the joint tests, to limit
+\enquote{not invented here} resistance.
 
-\textbf{Resources} Futonics gets an 18-month joint development agreement with gates at
-months 6 (lab) and 12 (field), followed by a supply contract. IPG gets a paid six-month
-evaluation, then a three-year supply contract as second source. Test rigs, field pilots with lead farms and,
-from 2029, a larger test fleet are needed.
+\field{Resources} Futonics gets an 18-month joint development agreement with gates at
+months 6 and 12, then a supply contract; IPG gets a paid six-month evaluation, then a
+three-year supply contract. We also need test rigs, field plots with lead farms and,
+from 2029, a larger test fleet.
